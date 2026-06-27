@@ -1,0 +1,29 @@
+[Unit]
+Description=Home Server Assistant Discord Bot
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+# ── Change these to match your setup ──────────────────────────────────────────
+User=discordbot
+Group=discordbot
+WorkingDirectory=/opt/discord-bot
+
+# Ensure the latest LTS Node.js is on PATH if installed via nvm or asdf
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+
+ExecStart=/usr/bin/node src/index.js
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=discord-bot
+
+# ── Security hardening ────────────────────────────────────────────────────────
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/discord-bot /home/user/backups
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
