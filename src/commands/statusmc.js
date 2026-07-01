@@ -22,7 +22,7 @@ export async function getMinecraftStatus() {
 
   try {
     const result = await status('localhost', 25565);
-2
+    
     return {
       online: true,
       players: result.players.online,
@@ -35,7 +35,7 @@ export async function getMinecraftStatus() {
 
     return {
       online: false,
-      message: "⚠️ Service is running but Minecraft did not respond",
+      message: "⏳ Minecraft server is starting or not responding yet. Please wait a few seconds and try again.",
     };
   }
 }
