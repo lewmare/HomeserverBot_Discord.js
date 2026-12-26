@@ -16,6 +16,14 @@ export default {
     .setName("backupmc")
     .setDescription(
       "💾 Create a timestamped backup of the Minecraft world [Admin only]",
+    )
+    .addStringOption((option) =>
+      option
+        .setName("backup-name")
+        .setDescription(
+          "Optional: Provide a custom name for the backup (default: timestamped name)",
+        )             
+        .setRequired(false),
     ),
 
   async execute(interaction) {
@@ -70,7 +78,7 @@ export default {
     };
 
     try {
-      const backup = spawn("sudo", ["/usr/local/bin/backup_minecraft.sh"]);
+      const backup = spawn("sudo", ["/usr/local/bin/backup_minecraft.sh", interaction.options.getString("backup-name") || ""]);
 
       startReadingAnimation();
 
